@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import TodoItem from './TodoItem.jsx';
 
-export default function TodoList({ todos, onToggle, onDelete }) {
+function TodoList({ todos, onToggle, onDelete }) {
   if (todos.length === 0) {
     return <p className="empty">Задач нет</p>;
   }
@@ -18,3 +19,5 @@ export default function TodoList({ todos, onToggle, onDelete }) {
     </ul>
   );
 }
+
+export default memo(TodoList);

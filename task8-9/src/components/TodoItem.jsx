@@ -1,4 +1,6 @@
-export default function TodoItem({ todo, onToggle, onDelete }) {
+import { memo } from 'react';
+
+function TodoItem({ todo, onToggle, onDelete }) {
   return (
     <li className="todo-item">
       <input
@@ -15,3 +17,5 @@ export default function TodoItem({ todo, onToggle, onDelete }) {
     </li>
   );
 }
+
+export default memo(TodoItem);

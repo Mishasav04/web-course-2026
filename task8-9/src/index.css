@@ -62,10 +62,23 @@ button:hover {
   font-size: 0.9rem;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sorting {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
 .filters {
   display: flex;
   gap: 6px;
-  margin-bottom: 12px;
 }
 
 .filters button {
@@ -119,4 +132,21 @@ button:hover {
 .empty {
   color: #888;
   text-align: center;
+}
+
+.import {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.import button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.import__error {
+  color: #c0392b;
+  font-size: 0.9rem;
 }

@@ -1,7 +1,11 @@
-export default function Stats({ todos }) {
-  const total = todos.length;
-  const done = todos.filter((todo) => todo.completed).length;
-  const left = total - done;
+import { memo, useMemo } from 'react';
+
+function Stats({ todos }) {
+  const { total, done, left } = useMemo(() => {
+    const total = todos.length;
+    const done = todos.filter((todo) => todo.completed).length;
+    return { total, done, left: total - done };
+  }, [todos]);
 
   return (
     <p className="stats">
@@ -9,3 +13,5 @@ export default function Stats({ todos }) {
     </p>
   );
 }
+
+export default memo(Stats);

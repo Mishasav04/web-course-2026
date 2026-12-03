@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 const MAX_LENGTH = 100;
 
-export default function TodoForm({ onAdd }) {
+function TodoForm({ onAdd }) {
   const [text, setText] = useState('');
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState('');
@@ -51,3 +51,5 @@ export default function TodoForm({ onAdd }) {
     </form>
   );
 }
+
+export default memo(TodoForm);

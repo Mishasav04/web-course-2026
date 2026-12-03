@@ -1,4 +1,6 @@
-export default function Filters({ filters, activeFilterId, onChange }) {
+import { memo } from 'react';
+
+function Filters({ filters, activeFilterId, onChange }) {
   return (
     <div className="filters">
       {filters.map((filter) => (
@@ -14,3 +16,5 @@ export default function Filters({ filters, activeFilterId, onChange }) {
     </div>
   );
 }
+
+export default memo(Filters);
